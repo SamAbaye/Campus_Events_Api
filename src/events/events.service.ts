@@ -3,6 +3,7 @@ import { EVENTS_REPOSITORY_TOKEN } from './events.constants.js';
 import type { CreateEventDto } from './dto/create-events.dto.js';
 import type { EventsRepository } from './events.repository.js';
 import type { Event, FindEventsQuery, Session } from './events.types.js';
+import type { UpdateEventDto } from './dto/update-event.dto.js';
 
 @Injectable()
 export class EventsService {
@@ -83,19 +84,27 @@ export class EventsService {
     return session;
   }
 
-  create(dto: CreateEventDto): Event {
+  create(dto: CreateEventDto, createdBy: number): Event {
     const nextId = Math.max(0, ...this.eventsRepository.all().map((event) => event.id)) + 1;
     const today = new Date();
     today.setUTCHours(0, 0, 0, 0);
-    const status =
-      dto.status ?? (dto.eventDate >= today ? 'Upcoming' : 'Past');
+    const status = dto.eventDate >= today ? 'Upcoming' : 'Past';
 
     return this.eventsRepository.save({
       ...dto,
       id: nextId,
+      createdBy,
       status,
       isPublished: dto.isPublished ?? true,
       sessions: [],
     });
+  }
+
+  update(event: Event, dto: UpdateEventDto): Event {
+    return this.eventsRepository.save({ ...event, ...dto });
+  }
+
+  cancel(event: Event): Event {
+    return this.eventsRepository.save({ ...event, status: 'Canceled' });
   }
 }

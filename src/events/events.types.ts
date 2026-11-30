@@ -8,6 +8,8 @@ export type Role = (typeof ROLES)[number];
 
 export type Event = {
   readonly id: number;
+  /** User who created the event; seed events may have no owner. */
+  readonly createdBy?: number;
   title: string;
   description: string;
   location: string;
@@ -42,6 +44,6 @@ export interface User {
   readonly id: number;
   email: string;
   passwordHash: string;
-  roles: Role[]; // the source of truth
-  eventId?: number; // for the event role
+  roles: Role[]; 
+  eventId?: number; 
 }

@@ -1,11 +1,12 @@
 import { Injectable } from '@nestjs/common';
+import type { Role } from '../events/events.types.js';
 
 
 export interface User {
     id: number;
     email: string;
     passwordHash: string;
-    roles: string[];
+    roles: Role[];
     refreshHash: string | null;
 }
 @Injectable()
@@ -24,12 +25,13 @@ export class UsersService {
     async create(data: {
         email: string,
         passwordHash: string,
+        roles?: Role[],
     }): Promise<User>{
         const user: User = {
             id: this.nextId++,
             email: data.email,
             passwordHash: data.passwordHash,
-            roles: ['customer'],
+            roles: data.roles ?? ['Student'],
             refreshHash: null
         }
         this.users.push(user)

@@ -32,6 +32,7 @@ export class AuthService {
         role: user.roles,
         };
     }
+
     async login(dto: LoginDto) {
         const user = await this.users.findByEmail(dto.email);
 

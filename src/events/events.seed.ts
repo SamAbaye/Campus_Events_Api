@@ -85,4 +85,5 @@ export const SEED_EVENTS: Event[] = [
     status: 'Upcoming',
     sessions: [],
   },
+  
 ];

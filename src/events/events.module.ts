@@ -3,6 +3,8 @@ import { EventsController } from './events.controller.js';
 import { EventsService } from './events.service.js';
 import { EVENTS_REPOSITORY_TOKEN } from './events.constants.js';
 import { EventsRepositoryImpl } from './events.repository.js';
+import { EventPolicy } from './event.policy.js';
+import { EventPolicyGuard } from './guards/event-policy.guard.js';
 @Module({
   controllers: [EventsController],
   providers: [
@@ -10,7 +12,9 @@ import { EventsRepositoryImpl } from './events.repository.js';
     {
       provide: EVENTS_REPOSITORY_TOKEN,
       useClass: EventsRepositoryImpl,
-    }
+    },
+    EventPolicy,
+    EventPolicyGuard,
   ]
 })
 export class EventsModule {}
