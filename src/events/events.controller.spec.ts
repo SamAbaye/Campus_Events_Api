@@ -1,6 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { EventsController } from './events.controller.js';
 import { EventsService } from './events.service.js';
+import { EventPolicy } from './event.policy.js';
 
 describe('EventsController', () => {
   let controller: EventsController;
@@ -12,7 +13,8 @@ describe('EventsController', () => {
         { 
           provide: EventsService, 
           useValue: {} 
-        }
+        },
+        EventPolicy,
       ],
     }).compile();
 

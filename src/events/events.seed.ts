@@ -3,6 +3,7 @@ import type { Event } from './events.types.js';
 export const SEED_EVENTS: Event[] = [
   {
     id: 1,
+    organizerId: 10,
     title: 'Campus Technology Workshop',
     description: 'A hands-on workshop about cloud computing.',
     location: 'Engineering Block',
@@ -33,6 +34,7 @@ export const SEED_EVENTS: Event[] = [
   },
   {
     id: 2,
+    organizerId: 20,
     title: 'Career Planning Webinar',
     description: 'Advice on preparing for internships and graduate jobs.',
     location: 'Online',

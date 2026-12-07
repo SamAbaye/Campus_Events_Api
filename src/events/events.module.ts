@@ -5,6 +5,7 @@ import { EVENTS_REPOSITORY_TOKEN } from './events.constants.js';
 import { EventsRepositoryImpl } from './events.repository.js';
 import { EventPolicy } from './event.policy.js';
 import { EventPolicyGuard } from './guards/event-policy.guard.js';
+import { RolesGuard } from './guards/roles.guard.js';
 @Module({
   controllers: [EventsController],
   providers: [
@@ -15,6 +16,7 @@ import { EventPolicyGuard } from './guards/event-policy.guard.js';
     },
     EventPolicy,
     EventPolicyGuard,
+    RolesGuard,
   ]
 })
 export class EventsModule {}

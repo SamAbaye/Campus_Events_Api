@@ -31,7 +31,7 @@ export class UsersService {
             id: this.nextId++,
             email: data.email,
             passwordHash: data.passwordHash,
-            roles: data.roles ?? ['Student'],
+            roles: data.roles ?? ['STUDENT'],
             refreshHash: null
         }
         this.users.push(user)
