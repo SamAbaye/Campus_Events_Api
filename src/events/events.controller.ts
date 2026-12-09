@@ -23,41 +23,47 @@ import { Roles } from './decorators/roles.decorator.js';
 import { RolesGuard } from './guards/roles.guard.js';
 import { UpdateSessionDto } from './dto/update-session.dto.js';
 import type { Event } from './events.types.js';
+import { Public } from '../auth/decorators/public.decorator.js';
 
 @Controller('events')
 @UseInterceptors(TimingInterceptor)
 export class EventsController {
   constructor(private readonly eventsService: EventsService) {}
+  @Public()
   @Get('upcoming')
-  findUpcoming(@Req() request: { user: { id: number; roles: ('ADMIN' | 'ORGANIZER' | 'STUDENT')[] } }) {
+  findUpcoming(@Req() request: { user?: { id: number; roles: ('ADMIN' | 'ORGANIZER' | 'STUDENT')[] } }) {
     return this.eventsService.findUpcoming(request.user);
   }
+  @Public()
   @Get()
   findAll(
     @Query() query: FindEventsQueryDto,
-    @Req() request: { user: { id: number; roles: ('ADMIN' | 'ORGANIZER' | 'STUDENT')[] } },
+    @Req() request: { user?: { id: number; roles: ('ADMIN' | 'ORGANIZER' | 'STUDENT')[] } },
   ) {
     return this.eventsService.findAll(query, request.user);
   }
+  @Public()
   @Get(':eventId/sessions/:sessionId')
   findSession(
     @Param('eventId', ParseIntPipe) eventId: number,
     @Param('sessionId', ParseIntPipe) sessionId: number,
-    @Req() request: { user: { id: number; roles: ('ADMIN' | 'ORGANIZER' | 'STUDENT')[] } },
+    @Req() request: { user?: { id: number; roles: ('ADMIN' | 'ORGANIZER' | 'STUDENT')[] } },
   ) {
     return this.eventsService.findSession(eventId, sessionId, request.user);
   }
+  @Public()
   @Get(':eventId/sessions')
   findSessions(
     @Param('eventId', ParseIntPipe) eventId: number,
-    @Req() request: { user: { id: number; roles: ('ADMIN' | 'ORGANIZER' | 'STUDENT')[] } },
+    @Req() request: { user?: { id: number; roles: ('ADMIN' | 'ORGANIZER' | 'STUDENT')[] } },
   ) {
     return this.eventsService.findSessions(eventId, request.user);
   }
+  @Public()
   @Get(':id')
   findById(
     @Param('id', ParseIntPipe) id: number,
-    @Req() request: { user: { id: number; roles: ('ADMIN' | 'ORGANIZER' | 'STUDENT')[] } },
+    @Req() request: { user?: { id: number; roles: ('ADMIN' | 'ORGANIZER' | 'STUDENT')[] } },
   ) {
     return this.eventsService.findById(id, request.user);
   }

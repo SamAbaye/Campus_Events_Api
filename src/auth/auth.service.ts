@@ -17,6 +17,7 @@ export class AuthService {
         const existingUser = await this.users.findByEmail(dto.email);
         if (existingUser) {
         throw new ConflictException('Email already registered');
+        
         }
 
         const passwordHash = await argon2.hash(dto.password);

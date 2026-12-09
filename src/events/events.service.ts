@@ -26,7 +26,7 @@ export class EventsService {
       const matchesPublished =
         query.isPublished === undefined || event.isPublished === query.isPublished;
 
-      const isVisible = user ? this.eventPolicy.canView(user, event) : true;
+      const isVisible = user ? this.eventPolicy.canView(user, event) : event.isPublished;
       return matchesCategory && matchesLocation && matchesPublished && isVisible;
     });
 
@@ -64,7 +64,7 @@ export class EventsService {
       .filter(
         (event) =>
           event.eventDate.getTime() >= startOfToday.getTime() &&
-          (!user || this.eventPolicy.canView(user, event)),
+          (user ? this.eventPolicy.canView(user, event) : event.isPublished),
       )
       .sort((a, b) => a.eventDate.getTime() - b.eventDate.getTime());
   }
@@ -74,7 +74,7 @@ export class EventsService {
     if (!event) {
       throw new NotFoundException(`Event ${id} was not found`);
     }
-    if (user && !this.eventPolicy.canView(user, event)) {
+    if (user ? !this.eventPolicy.canView(user, event) : !event.isPublished) {
       throw new NotFoundException('Event not found');
     }
     return event;
@@ -112,8 +112,8 @@ export class EventsService {
   }
 
   update(user: AuthenticatedUser, eventId: number, dto: UpdateEventDto): Event {
-    const event = this.findById(eventId);
-    if (!this.eventPolicy.canManage(user, event)) {
+    const event = this.eventsRepository.byId(eventId);
+    if (!event || !this.eventPolicy.canManage(user, event)) {
       throw new NotFoundException('Event not found');
     }
     const { title, description, category, location, eventDate, isPublished } = dto;
@@ -134,7 +134,10 @@ export class EventsService {
     sessionId: number,
     dto: UpdateSessionDto,
   ): Session {
-    const event = this.findById(eventId);
+    const event = this.eventsRepository.byId(eventId);
+    if (!event) {
+      throw new NotFoundException('Session not found');
+    }
     const session = event.sessions.find((item) => item.id === sessionId);
     if (!session || session.eventId !== event.id) {
       throw new NotFoundException('Session not found');

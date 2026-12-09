@@ -10,8 +10,12 @@ async function bootstrap() {
   });
   app.useLogger(app.get(PinoLoggerService));
   app.setGlobalPrefix('api');
+  const allowedOrigins = (process.env.CORS_ORIGINS ?? 'http://localhost:3000,http://localhost:3001')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
   app.enableCors({
-    origin: 'http://localhost:3000',
+    origin: allowedOrigins,
   });
   const config = new DocumentBuilder()
     .setTitle('Addis Eats API')

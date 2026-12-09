@@ -16,7 +16,14 @@ export class JwtAuthGuard extends AuthGuard('jwt') {
         ]);
 
         if (isPublic) {
-        return true;
+        const request = context.switchToHttp().getRequest<{
+            headers?: { authorization?: string };
+        }>();
+        // Public routes work anonymously, while still honoring a valid token
+        // when a client supplies one (for example, to view its own drafts).
+        if (!request?.headers?.authorization) {
+            return true;
+        }
         }
 
         return super.canActivate(context);

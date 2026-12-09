@@ -8,7 +8,6 @@ export type Role = (typeof ROLES)[number];
 
 export type Event = {
   readonly id: number;
-  /** User who owns the event; assigned from the authenticated user on creation. */
   readonly organizerId?: number;
   title: string;
   description: string;
